@@ -1,78 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Index</title>
     <link rel="stylesheet" href="./css/style.css">
 </head>
-<body>
-    <div>
-        <div>
-            <h1>Système d'Alarme ESP32</h1>
-            <div>
-                <span></span>
-                <p>Connecté</p>
+
+<body class="w-screen h-screen bg-slate-200">
+    <div class=" h-[50vh] flex flex-col justify-between">
+        <div class="flex flex-col bg-white">
+            <div class="flex flex-row justify-between p-2 px-6">
+                <h1 class="text-2xl font-semibold">Système d'Alarme ESP32</h1>
+                <div class="flex flex-row items-center justify-center bg-emerald-200 p-1 rounded-full px-2.5 gap-1">
+                    <span class="inline-block w-4 h-4 bg-green-500 rounded-full"></span>
+                    <p class="text-green-800">Connecté</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex w-74 rounded-full self-center bg-white flex-row justify-around">
+            <h1 class="text-xl p-2 flex items-center justify-between w-70 rounded-3xl px-3"><span
+                    class="font-semibold">Alarme</span> <span class="text-green-700">Activée</span> / <span
+                    class="text-red-700">Désactivée</span></h1>
+        </div>
+
+        <div class="flex w-screen flex-row justify-around">
+            <div class="bg-white p-4 w-80 h-64">
+                <div class="flex flex-row gap-7 w-full justify-between">
+                    <h2>Utilisateurs</h2>
+                    <button>
+                        + Ajouter
+                    </button>
+                </div>
+
+                <hr>
+
+                <ul class="flex flex-col gap-2 py-3">
+                    <li class="flex flex-row justify-between text-sm">
+                        <p>Badge de Mister</p>
+                        <button class="text-blue-500 hover:underline hover:cursor-pointer">
+                            Modifier
+                        </button>
+                        <button class="text-red-500 hover:underline hover:cursor-pointer">
+                            Supprimer
+                        </button>
+                    </li>
+                    <li class="flex flex-row justify-between text-sm">
+                        <p>Badge de Mister</p>
+                        <button class="text-blue-500 hover:underline hover:cursor-pointer">
+                            Modifier
+                        </button>
+                        <button class="text-red-500 hover:underline hover:cursor-pointer">
+                            Supprimer
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-white p-4 w-80 h-64">
+                <div class="flex flex-row gap-7 w-full justify-between">
+                    <h2>Historique</h2>
+                    <button>
+                        Vider
+                    </button>
+                </div>
+
+                <hr>
+
+                <ul class="flex flex-col gap-2 py-3">
+                    <li class="flex flex-row justify-between text-sm">
+                        <p>Mister</p>
+                        <p class="text-green-600">activée</p>
+                    </li>
+                    <li class="flex flex-row justify-between text-sm">
+                        <p>Mister</p>
+                        <p class="text-red-600">désactivée</p>
+                    </li>
+                </ul>
             </div>
         </div>
     </div>
 
-    <div>
-        <h1>Alarme <span>Activée</span> / <span>Désactivée</span></h1>
-    </div>
-
-    <div>
-        <div>
-            <div>
-                <h2>utilisateurs</h2>
-                <button>
-                    + Ajouter
-                </button>
-            </div>
-
-            <hr>
-
-            <ul>
-                <li>
-                    <p>Badge de Mister</p>
-                    <button>
-                        Modifier
-                    </button>
-                    <button>
-                        Supprimer
-                    </button>
-                </li>
-                <li>
-                    <p>Badge de Mister</p>
-                    <button>
-                        Modifier
-                    </button>
-                    <button>
-                        Supprimer
-                    </button>
-                </li>
-            </ul>
-        </div>
-
-        <div>
-            <div>
-                <h2>Historique</h2>
-                <button>
-                    Vider
-                </button>
-            </div>
-
-            <ul>
-                <li>
-                    <p>Mister</p>
-                    <p>activée</p>
-                </li>
-                <li>
-                    <p>Mister</p>
-                    <p>désactivée</p>
-                </li>
-            </ul>
-        </div>
-    </div>
 </body>
+
 </html>
