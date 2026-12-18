@@ -4,6 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "build": "tailwindcss --input ./css/input.css --output ./css/style.css",
+    "dev:css": "tailwindcss --input ./css/input.css --output ./css/style.css --watch",
+    "dev": "concurrently --kill-others --names tailwind,server \"npm:dev:css\" \"http-server . --port 8080 --no-open\"",
+    "start": "npm run dev",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
