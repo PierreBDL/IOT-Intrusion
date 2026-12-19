@@ -6,8 +6,23 @@ const port = process.env.PORT || 8080;
 
 app.use(express.json())
 
-app.get("/", (_request, response) => {
-    response.sendFile(path.join(__dirname, "/frontend/index.html"));
+let token = ""
+
+function createRandomToken(length) {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    let result = "";
+    for (let i = 0; i < length; i++) {
+        result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return result;
+}
+
+app.get("/", (req, response) => {
+    if (token && req.query.payload === token) {
+        response.sendFile(path.join(__dirname, "frontend/index.html"));
+    } else {
+        response.sendFile(path.join(__dirname, "frontend/html/login.html"));
+    }
 });
 
 app.get("/api/health", (_request, response) => {
@@ -23,7 +38,8 @@ app.post("/api/login", (req, response) => {
     const data = req.body
 
     if (data.username === "admin" && data.password === "admin") {
-        response.json({ success: true, details: "Connecté" })
+        token = createRandomToken(20);
+        response.json({ success: true, details: "Connecté", payload: token })
     } else {
         response.status(401).json({ success: false, details: "Identifiant ou mot de passe incorrect !" })
     }

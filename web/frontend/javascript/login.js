@@ -14,7 +14,8 @@ btn.addEventListener("click", async () => {
     const data = await response.json();
 
     if (data.success) {
-        window.location.href = "/";
+        localStorage.setItem("token", data.payload)
+        window.location.href = `/?payload=${data.payload}`;
     } else {
         const errorEl = document.getElementById("login-error");
         errorEl.textContent = data.details;
