@@ -7,7 +7,7 @@ const port = process.env.PORT || 8080;
 app.use(express.json())
 
 app.get("/", (_request, response) => {
-    response.sendFile(path.join(__dirname, "index.html"));
+    response.sendFile(path.join(__dirname, "/frontend/index.html"));
 });
 
 app.get("/api/health", (_request, response) => {
@@ -15,7 +15,7 @@ app.get("/api/health", (_request, response) => {
 });
 
 app.get("/login", (_request, response) => {
-    response.sendFile(path.join(__dirname, "/html/login.html"));
+    response.sendFile(path.join(__dirname, "/frontend/html/login.html"));
 });
 
 app.post("/api/login", (req, response) => {
@@ -30,8 +30,8 @@ app.post("/api/login", (req, response) => {
 
 });
 
-app.use("/css", express.static(path.join(__dirname, "css")));
-app.use("/javascript", express.static(path.join(__dirname, "javascript")));
+app.use("/css", express.static(path.join(__dirname, "/frontend/css")));
+app.use("/javascript", express.static(path.join(__dirname, "/frontend/javascript")));
 
 app.listen(port, "127.0.0.1", () => {
     console.log(`Site disponible sur http://localhost:${port}`);

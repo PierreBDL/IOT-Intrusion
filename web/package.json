@@ -2,10 +2,10 @@
   "name": "css",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "/frontend/index.js",
   "scripts": {
-    "build": "tailwindcss --input ./css/input.css --output ./css/style.css",
-    "dev:css": "tailwindcss --input ./css/input.css --output ./css/style.css --watch",
+    "build": "tailwindcss --input ./frontend/css/input.css --output ./frontend/css/style.css",
+    "dev:css": "tailwindcss --input ./frontend/css/input.css --output ./frontend/css/style.css --watch",
     "dev:server": "node server.js",
     "dev": "npm run build && concurrently --kill-others --names tailwind,server \"npm:dev:css\" \"npm:dev:server\"",
     "start": "npm run build && node server.js",
