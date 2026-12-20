@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion — Système d'Alarme ESP32</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-900 flex flex-col">
+    <header class="w-full border-b border-slate-200 bg-white">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+            <h1 class="text-lg font-semibold tracking-tight">Système d'Alarme ESP32</h1>
+            <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-sm font-medium">
+                <span class="inline-block w-2.5 h-2.5 bg-green-500 rounded-full"></span>
+                <p>Connecté</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-6 py-12">
+        <div class="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6">
+            <div class="space-y-1">
+                <h2 class="text-xl font-semibold">Connexion</h2>
+                <p class="text-sm text-slate-500">Accès tableau de bord alarme.</p>
+            </div>
+
+            <form id="login-form" class="space-y-4">
+                <div class="space-y-1.5">
+                    <label for="username" class="block text-sm font-medium text-slate-700">
+                        Identifiant
+                    </label>
+                    <input
+                        id="username"
+                        name="username"
+                        type="text"
+                        required
+                        autocomplete="username"
+                        placeholder="ex. admin"
+                        class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                    >
+                </div>
+
+                <div class="space-y-1.5">
+                    <label for="password" class="block text-sm font-medium text-slate-700">
+                        Mot de passe
+                    </label>
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        required
+                        autocomplete="current-password"
+                        placeholder="••••••••"
+                        class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                    >
+                </div>
+
+                <p id="login-error" class="hidden text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                    Identifiant ou mot de passe incorrect.
+                </p>
+
+                <button id="form-submit-btn" type="button" class="w-full rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2.5 text-sm transition-colors cursor-pointer">
+                    Se connecter
+                </button>
+            </form>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-center text-xs text-slate-500">
+                <span>Accès alarme</span>
+            </div>
+        </div>
+    </main>
+
+    <script src="../javascript/login.js" defer></script>
+</body>
+</html>

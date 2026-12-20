@@ -1,0 +1,25 @@
+{
+  "name": "css",
+  "version": "1.0.0",
+  "description": "",
+  "main": "/frontend/index.js",
+  "scripts": {
+    "build": "tailwindcss --input ./frontend/css/input.css --output ./frontend/css/style.css",
+    "dev:css": "tailwindcss --input ./frontend/css/input.css --output ./frontend/css/style.css --watch",
+    "dev:server": "node server.js",
+    "dev": "npm run build && concurrently --kill-others --names tailwind,server \"npm:dev:css\" \"npm:dev:server\"",
+    "start": "npm run build && node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "concurrently": "^10.1.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
